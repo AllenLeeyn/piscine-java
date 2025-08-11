@@ -1,5 +1,3 @@
-package CleanExtract;
-
 public class CleanExtract {
     public static String extract(String s) {
         if (s == null) return s;
