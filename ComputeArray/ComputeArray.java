@@ -1,5 +1,7 @@
 public class ComputeArray {
     public static int[] computeArray(int[] array) {
+        if (array == null) return null;
+        
         int[] result = array.clone();
         for (int i = 0; i < result.length; i++) {
             if (result[i] % 3 == 0) {
