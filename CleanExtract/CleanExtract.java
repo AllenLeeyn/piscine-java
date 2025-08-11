@@ -5,10 +5,6 @@ public class CleanExtract {
 
         String result = "";
         for (int i = 0; i < substrings.length; i++) {
-            if (i == 0) {
-                result = substrings[0].trim();
-                continue;
-            }
             int start = substrings[i].indexOf('.');
             int end =  substrings[i].lastIndexOf('.');
 
