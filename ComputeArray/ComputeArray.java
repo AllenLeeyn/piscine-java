@@ -4,9 +4,9 @@ public class ComputeArray {
         for (int i = 0; i < result.length; i++) {
             if (result[i] % 3 == 0) {
                 result[i] *= 5;
-            } else if ((result[i]-1) % 3 == 0) {
+            } else if (result[i] % 3 == 1) {
                 result[i] += 7;
-            } else if ((result[i]-2) % 3 == 0) continue;
+            } else if (result[i] % 3 == 2) continue;
         }
         return result;
     }
