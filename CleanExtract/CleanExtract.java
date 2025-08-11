@@ -5,26 +5,19 @@ public class CleanExtract {
 
         String result = "";
         for (int i = 0; i < substrings.length; i++) {
-            if (i == 0) result = substrings[0].trim();
-            boolean isFound = false;
-            int start = 0;
-            int end = 0;
-
-            for (int j = 0; j < substrings[i].length(); j++) {
-                if (substrings[i].charAt(j) == '.')
-                    if (!isFound) {
-                        isFound = true;
-                        start = j+1;
-                    } else if (isFound){
-                        isFound = false;
-                        end = j;
-
-                        result += " " + substrings[i].substring(start,end).trim();
-                    }
+            if (i == 0) {
+                result = substrings[0].trim();
+                continue;
             }
+            int start = substrings[i].indexOf('.');
+            int end =  substrings[i].lastIndexOf('.');
 
-            if (isFound) result += " " + substrings[i].substring(start).trim();
-
+            if (start == -1 || end-1 == start) continue;
+            if (end == start && end != -1) {
+                result += " " + substrings[i].substring(start+1).trim();
+                continue;
+            }
+            result += " " + substrings[i].substring(start+1,end).trim();
         }
         return result.trim();
     }
