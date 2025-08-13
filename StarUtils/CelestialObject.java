@@ -21,7 +21,7 @@ public class CelestialObject {
     }
 
     public double getX() {
-        return this.x;
+        return x;
     }
 
     public void setX(double x) {
@@ -29,7 +29,7 @@ public class CelestialObject {
     }
 
     public double getY() {
-        return this.y;
+        return y;
     }
     
     public void setY(double y) {
@@ -37,7 +37,7 @@ public class CelestialObject {
     }
 
     public double getZ() {
-        return this.z;
+        return z;
     }
     
     public void setZ(double z) {
@@ -63,11 +63,12 @@ public class CelestialObject {
         return getDistanceBetween(cobj1, cobj2) * KM_IN_ONE_AU;
     }
 
+    @Override
     public String toString() {
-        return String.format("%s is positioned at(%.3f, %.3f, %.3f)", 
-            this.name, this.x, this.y, this.z);
+       return String.format("%s is positioned at (%.3f, %.3f, %.3f)", name, x, y, z);
     }
 
+    @Override
     public boolean equals(Object object) {
         if (this == object) return true;
         if (object == null || getClass() != object.getClass()) return false;
@@ -79,6 +80,7 @@ public class CelestialObject {
                name.equals(other.name);
     }
 
+    @Override
     public int hashCode() {
         return Objects.hash(x, y, z, name);
     }
