@@ -3,7 +3,6 @@ import java.util.ArrayList;
 public class SortArgs {
     public static void sort(String[] args) {
         if (args == null || args.length ==0) {
-            System.out.println("Error");
             return ;
         }
 
