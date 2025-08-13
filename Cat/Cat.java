@@ -6,13 +6,15 @@ public class Cat {
             return;
         }
 
-        try (Reader reader = new BufferedReader(new FileReader(args[0]))) {
-            char[] buffer = new char[1024];
-            int numRead;
+        try (InputStream in = new BufferedInputStream(new FileInputStream(args[0]))) {
+            byte[] buffer = new byte[4096]; // 4 KB buffer
+            int bytesRead;
 
-            while ((numRead = reader.read(buffer)) != -1) {
-                System.out.print(new String(buffer, 0, numRead));
+            while ((bytesRead = in.read(buffer)) != -1) {
+                System.out.write(buffer, 0, bytesRead);
             }
+
+            System.out.flush(); // Ensure all bytes are written
         } catch (IOException e) {
             System.err.println("Error reading file: " + e.getMessage());
         }
