@@ -4,7 +4,7 @@ import java.nio.file.Paths;
 
 public class Capitalize {
     public static void capitalize(String[] args) throws IOException {
-        if (args == null || args.length < 2) {
+        if (args == null || args.length != 2) {
             throw new IllegalArgumentException("At least two arguments are required.");
         }
         String in = new String(Files.readAllBytes(Paths.get(args[0])));
@@ -16,7 +16,8 @@ public class Capitalize {
             if (!result.equals("")) {
                 result += " ";
             } 
-            result += words[i].substring(0, 1).toUpperCase() + words[i].substring(1);
+            result += words[i].substring(0, 1).toUpperCase() +
+                words[i].substring(1).toLowerCase();
         }
         
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(args[1]))) {
