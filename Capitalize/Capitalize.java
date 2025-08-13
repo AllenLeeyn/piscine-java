@@ -13,7 +13,7 @@ public class Capitalize {
         String result = "";
         for (int i = 0; i < words.length; i++) {
             if (words[i].trim().isEmpty()) continue;
-            if (result != "") {
+            if (!result.equals("")) {
                 result += " ";
             } 
             result += words[i].substring(0, 1).toUpperCase() + words[i].substring(1);
