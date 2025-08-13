@@ -24,13 +24,13 @@ public class Galaxy {
         map.put("Other", 0);
         for (CelestialObject cobj: celestialObjects ){
             if (cobj instanceof Star) {
-                map.put("Star", map.get("Star") + cobj.mass);
+                map.put("Star", map.get("Star") + cobj.getMass());
 
             } else if (cobj instanceof Planet) {
-                map.put("Planet", map.get("Planet") +  + cobj.mass);
+                map.put("Planet", map.get("Planet") +  + cobj.getMass());
 
             } else {
-                map.put("Other", map.get("Other") +  + cobj.mass);
+                map.put("Other", map.get("Other") +  + cobj.getMass());
 
             }
         }
