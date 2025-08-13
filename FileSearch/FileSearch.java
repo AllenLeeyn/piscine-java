@@ -15,7 +15,7 @@ public class FileSearch {
                 .findFirst()
                 .orElse(null);
 
-            return foundPath != null ? foundPath.toString() : null;
+            return foundPath != null ? start.relativize(foundPath).toString() : null;
         } catch (IOException e) {
             return null;
         }
