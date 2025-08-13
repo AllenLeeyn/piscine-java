@@ -6,14 +6,15 @@ public class Cat {
             return;
         }
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(args[0]))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                System.out.println(line);
+        try (Reader reader = new BufferedReader(new FileReader(args[0]))) {
+            char[] buffer = new char[1024];
+            int numRead;
+
+            while ((numRead = reader.read(buffer)) != -1) {
+                System.out.print(new String(buffer, 0, numRead));
             }
         } catch (IOException e) {
             System.err.println("Error reading file: " + e.getMessage());
         }
-        
     }
 }
