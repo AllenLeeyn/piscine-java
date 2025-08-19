@@ -46,23 +46,21 @@ public class Character {
     }
 
     public static String printStatus() {
-        String result = separatorLine() + "\n";
+        String result = "";
         if (allCharacters.size() == 0) {
-            result += "                Nobody's fighting right now !\n";
+            result += "Nobody's fighting right now !\n";
         } else {
-            result += "                Characters currently fighting : \n";
+            result += "Characters currently fighting : \n";
             for (Character c: allCharacters) {
-            result += "                 - " + c.toString() + "\n";
+            result += " - " + c.toString() + "\n";
             }
         }
-
-        result += separatorLine();
-        return result;
+        return String.format("""
+            ------------------------------------------
+            %s------------------------------------------
+            """, result);
     }
 
-    static String separatorLine() {
-        return "                ------------------------------------------";
-    }
 
     public static Character fight(Character c1, Character c2) {
         while (c1.currentHealth > 0 && c2.currentHealth > 0) {
