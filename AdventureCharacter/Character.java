@@ -1,12 +1,24 @@
 public class Character {
-    public int maxHealth;
-    public int currentHealth;
-    public String name;
+    private final int maxHealth;
+    private int currentHealth;
+    private final String name;
 
     public Character(String name, int maxHealth) {
         this.name = name;
         this.maxHealth = maxHealth;
         this.currentHealth = maxHealth;
+    }
+
+    public int getMaxHeath() {
+        return maxHealth;
+    }
+
+    public int getCurrentHealth() {
+        return currentHealth;
+    }
+
+    public String getName() {
+        return name;
     }
 
     @Override
