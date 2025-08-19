@@ -23,7 +23,7 @@ public class Character {
         return currentHealth;
     }
 
-    public int setCurrentHealth(int newCurrentHealth) {
+    public void setCurrentHealth(int newCurrentHealth) {
         currentHealth = newCurrentHealth;
     }
 
