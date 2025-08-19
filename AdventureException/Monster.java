@@ -1,5 +1,3 @@
-package AdventureException;
-
 public class Monster extends Character{
     public Monster(String name, int maxHealth, Weapon weapon) {
         super(name, maxHealth, weapon);
@@ -8,28 +6,29 @@ public class Monster extends Character{
     @Override
     public String toString() {
         String res = "";
-        if (currentHealth <= 0) {
-            res = String.format("%s is a monster and is dead.", name);
+        if (getCurrentHealth() <= 0) {
+            res = String.format("%s is a monster and is dead.", getName());
         } else {
-            res = String.format("%s is a monster with %d HP.", name, currentHealth);
+            res = String.format("%s is a monster with %d HP.",
+                getName(), getCurrentHealth());
         }
-        if (weapon != null) {
-            res += " He has the weapon " + weapon.toString();
+        if (getWeapon() != null) {
+            res += " He has the weapon " + getWeapon().toString();
         }
         return res;
     }
 
     public void takeDamage(int dmg) {
-        currentHealth -= dmg*0.8;
-        if (currentHealth < 0) currentHealth = 0;
+        setCurrentHealth(getCurrentHealth() - (int)(dmg*0.8));
+        if (getCurrentHealth() < 0) setCurrentHealth(0);
     }
 
     public void attack(Character tgt) {
         int dmg = 7;
-        if (this.weapon != null) {
-            dmg = weapon.getDamage();
+        if (getWeapon() != null) {
+            dmg = getWeapon().getDamage();
         }
-        if (this.currentHealth == 0) return;
+        if (getCurrentHealth() == 0) return;
         tgt.takeDamage(dmg);
     }
 }
