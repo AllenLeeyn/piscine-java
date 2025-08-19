@@ -9,7 +9,7 @@ public class Character {
         this.currentHealth = maxHealth;
     }
 
-    public int getMaxHeath() {
+    public int getMaxHealth() {
         return maxHealth;
     }
 
