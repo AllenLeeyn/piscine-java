@@ -1,7 +1,5 @@
-package AdventureAbstract;
-
 public class Sorcerer extends Character implements Healer {
-    public int healCapacity;
+    private int healCapacity;
 
     public Sorcerer(String name, int maxHealth, int healCapacity) {
         super(name, maxHealth);
@@ -13,27 +11,29 @@ public class Sorcerer extends Character implements Healer {
     }
 
     public void heal(Character tgt) {
-        tgt.currentHealth += healCapacity;
-        if (tgt.currentHealth > tgt.maxHealth) 
-            tgt.currentHealth = tgt.maxHealth;
+        tgt.setCurrentHealth(tgt.getCurrentHealth() + healCapacity);
+        if (tgt.getCurrentHealth() > tgt.getMaxHealth()) 
+            tgt.setCurrentHealth(tgt.getMaxHealth());
     }
 
     @Override
     public String toString() {
-        if (currentHealth <= 0) {
-            return String.format("%s is a dead sorcerer. So bad, it could heal %d HP.", name, healCapacity);
+        if (getCurrentHealth() <= 0) {
+            return String.format("%s is a dead sorcerer. So bad, it could heal %d HP.",
+                getName(), getHealCapacity());
         }
-        return String.format("%s is a sorcerer with %d HP. It can heal %d HP.", name, currentHealth, healCapacity);
+        return String.format("%s is a sorcerer with %d HP. It can heal %d HP.", getName(),
+            getCurrentHealth(), getHealCapacity());
     }
 
     public void takeDamage(int dmg) {
-        currentHealth -= dmg;
-        if (currentHealth < 0) currentHealth = 0;
+        setCurrentHealth(getCurrentHealth() - dmg);
+        if (getCurrentHealth() < 0) setCurrentHealth(0);
     }
 
     public void attack(Character tgt) {
         this.heal(this);
-        if (this.currentHealth == 0) return;
+        if (getCurrentHealth() == 0) return;
         tgt.takeDamage(10);
     }
 }

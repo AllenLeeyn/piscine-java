@@ -1,5 +1,3 @@
-package AdventureAbstract;
-
 public class Templar extends Character implements Healer, Tank {
     private final int healCapacity;
     private final int shield;
@@ -15,9 +13,9 @@ public class Templar extends Character implements Healer, Tank {
     }
 
     public void heal(Character tgt) {
-        tgt.currentHealth += healCapacity;
-        if (tgt.currentHealth > tgt.maxHealth) 
-            tgt.currentHealth = tgt.maxHealth;
+        tgt.setCurrentHealth(tgt.getCurrentHealth() + healCapacity);
+        if (tgt.getCurrentHealth() > tgt.getMaxHealth()) 
+            tgt.setCurrentHealth(tgt.getMaxHealth());
     }
 
     public int getShield() {
@@ -26,24 +24,24 @@ public class Templar extends Character implements Healer, Tank {
     
     @Override
     public String toString() {
-        if (currentHealth <= 0) {
+        if (getCurrentHealth() <= 0) {
             return String.format("%s has been beaten, even with its %d shield. So bad, it could heal %d HP.",
-                name, shield, healCapacity);
+                getName(), getShield(), getHealCapacity());
         }
         return String.format("%s is a strong Templar with %d HP. It can heal %d HP and has a shield of %d.",
-            name, currentHealth, healCapacity, shield);
+            getName(), getCurrentHealth(), getHealCapacity(), getShield());
     }
 
     public void takeDamage(int dmg) {
         int finalDmg = dmg-shield;
         if (finalDmg <= 0) return;
-        currentHealth -= finalDmg;
-        if (currentHealth < 0) currentHealth = 0;
+        setCurrentHealth(getCurrentHealth() - finalDmg);
+        if (getCurrentHealth() < 0) setCurrentHealth(0);
     }
 
     public void attack(Character tgt) {
         this.heal(this);
-        if (this.currentHealth == 0) return;
+        if (getCurrentHealth() == 0) return;
         tgt.takeDamage(6);
     }
 }
