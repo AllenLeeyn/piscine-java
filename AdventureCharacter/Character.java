@@ -1,5 +1,3 @@
-package AdventureCharacter;
-
 public class Character {
     public int maxHealth;
     public int currentHealth;
