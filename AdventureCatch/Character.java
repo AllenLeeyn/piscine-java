@@ -66,13 +66,17 @@ public abstract class Character {
     }
 
     public static Character fight(Character c1, Character c2) {
-        while (c1.currentHealth > 0 && c2.currentHealth > 0) {
-            c1.attack(c2);
-            c2.attack(c1);
+        try {
+            while (true) {
+                c1.attack(c2);
+                c2.attack(c1);
+            }
+        } catch (DeadCharacterException e) {
+            if (c1.getCurrentHealth() > 0) {
+                return c1;
+            } else {
+                return c2;
+            }
         }
-        if (c1.currentHealth == 0) {
-            return c2;
-        }
-        return c1;
     }
 }
