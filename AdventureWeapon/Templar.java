@@ -1,5 +1,3 @@
-package AdventureWeapon;
-
 public class Templar extends Character implements Healer, Tank {
     private final int healCapacity;
     private final int shield;
@@ -15,9 +13,9 @@ public class Templar extends Character implements Healer, Tank {
     }
 
     public void heal(Character tgt) {
-        tgt.currentHealth += healCapacity;
-        if (tgt.currentHealth > tgt.maxHealth) 
-            tgt.currentHealth = tgt.maxHealth;
+        tgt.setCurrentHealth(tgt.getCurrentHealth() + healCapacity);
+        if (tgt.getCurrentHealth() > tgt.getMaxHealth()) 
+            tgt.setCurrentHealth(tgt.getMaxHealth());
     }
 
     public int getShield() {
@@ -27,15 +25,15 @@ public class Templar extends Character implements Healer, Tank {
     @Override
     public String toString() {
         String res = "";
-        if (currentHealth <= 0) {
+        if (getCurrentHealth() <= 0) {
             res = String.format("%s has been beaten, even with its %d shield. So bad, it could heal %d HP.",
-                name, shield, healCapacity);
+                getName(), getShield(), getHealCapacity());
         } else {
             res = String.format("%s is a strong Templar with %d HP. It can heal %d HP and has a shield of %d.",
-                name, currentHealth, healCapacity, shield);
+                getName(), getCurrentHealth(), getHealCapacity(), getShield());
         }
-        if (weapon != null) {
-            res += " He has the weapon " + weapon.toString();
+        if (getWeapon() != null) {
+            res += " He has the weapon " + getWeapon().toString();
         }
         return res;
     }
@@ -43,17 +41,17 @@ public class Templar extends Character implements Healer, Tank {
     public void takeDamage(int dmg) {
         int finalDmg = dmg-shield;
         if (finalDmg <= 0) return;
-        currentHealth -= finalDmg;
-        if (currentHealth < 0) currentHealth = 0;
+        setCurrentHealth(getCurrentHealth() - finalDmg);
+        if (getCurrentHealth() < 0) setCurrentHealth(0);
     }
 
     public void attack(Character tgt) {
         this.heal(this);
         int dmg = 6;
-        if (this.weapon != null) {
-            dmg = weapon.getDamage();
+        if (getWeapon() != null) {
+            dmg = getWeapon().getDamage();
         }
-        if (this.currentHealth == 0) return;
+        if (getCurrentHealth() == 0) return;
         tgt.takeDamage(dmg);
     }
 }
