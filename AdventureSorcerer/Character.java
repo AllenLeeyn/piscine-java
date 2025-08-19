@@ -4,7 +4,7 @@ import java.util.List;
 public class Character {
     private static List<Character> allCharacters = new ArrayList<>();
     private final int maxHealth;
-    public int currentHealth;
+    private int currentHealth;
     private final String name;
 
     public Character(String name, int maxHealth) {
@@ -21,6 +21,10 @@ public class Character {
 
     public int getCurrentHealth() {
         return currentHealth;
+    }
+
+    public int setCurrentHealth(int newCurrentHealth) {
+        currentHealth = newCurrentHealth;
     }
 
     public String getName() {
