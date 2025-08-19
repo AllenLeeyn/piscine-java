@@ -12,7 +12,7 @@ public class Monster extends Character{
     }
 
     public void takeDamage(int dmg) {
-        setCurrentHealth((int)(getCurrentHealth() - dmg*0.8));
+        setCurrentHealth(getCurrentHealth() - (int)(dmg*0.8));
         if (getCurrentHealth() < 0) setCurrentHealth(0);
     }
 
