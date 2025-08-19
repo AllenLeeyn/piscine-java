@@ -1,5 +1,3 @@
-package AdventureTemplar;
-
 public class Monster extends Character{
     public Monster(String name, int maxHealth) {
         super(name, maxHealth);
@@ -7,9 +5,9 @@ public class Monster extends Character{
 
     @Override
     public String toString() {
-        if (currentHealth <= 0) {
-            return String.format("%s is a monster and is dead", name);
+        if (getCurrentHealth() <= 0) {
+            return String.format("%s is a monster and is dead", getName());
         }
-        return String.format("%s is a monster with %d HP", name, currentHealth);
+        return String.format("%s is a monster with %d HP", getName(), getCurrentHealth());
     }
 }

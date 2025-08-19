@@ -1,13 +1,11 @@
-package AdventureTemplar;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class Character {
-    public static List<Character> allCharacters = new ArrayList<>();
-    public int maxHealth;
-    public int currentHealth;
-    public String name;
+    private static List<Character> allCharacters = new ArrayList<>();
+    private final int maxHealth;
+    private int currentHealth;
+    private final String name;
 
     public Character(String name, int maxHealth) {
         this.name = name;
@@ -15,6 +13,22 @@ public class Character {
         this.currentHealth = maxHealth;
 
         allCharacters.add(this);
+    }
+
+    public int getMaxHealth() {
+        return maxHealth;
+    }
+
+    public int getCurrentHealth() {
+        return currentHealth;
+    }
+
+    public void setCurrentHealth(int newCurrentHealth) {
+        currentHealth = newCurrentHealth;
+    }
+
+    public String getName() {
+        return name;
     }
 
     @Override
@@ -36,22 +50,19 @@ public class Character {
     }
 
     public static String printStatus() {
-        String result = separatorLine() + "\n";
+        String result = "";
         if (allCharacters.size() == 0) {
             result += "Nobody's fighting right now !\n";
         } else {
-            result += "Characters currently fighting : \n";
+            result += "Characters currently fighting :\n";
             for (Character c: allCharacters) {
             result += " - " + c.toString() + "\n";
             }
         }
-
-        result += separatorLine();
-        return result;
-    }
-
-    static String separatorLine() {
-        return "------------------------------------------";
+        return String.format("""
+            ------------------------------------------
+            %s------------------------------------------
+            """, result);
     }
 
     public static Character fight(Character c1, Character c2) {
