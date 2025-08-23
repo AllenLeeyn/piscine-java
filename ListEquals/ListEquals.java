@@ -1,5 +1,3 @@
-package ListEquals;
-
 import java.util.List;
 
 public class ListEquals {
