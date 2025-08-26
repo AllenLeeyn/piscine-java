@@ -1,4 +1,3 @@
-package StreamReduce;
 
 import java.util.stream.Stream;
 
