@@ -1,54 +1,73 @@
 
 import java.util.List;
+import java.util.LinkedList;
+import java.util.Queue;
 import java.util.Map;
 import java.util.HashMap;
 
-public class WeddingComplex {
-    public static Map<String, String> createBestCouple(Map<String, List<String>> first, Map<String, List<String>> second) {
-        Map<String, String> res = new HashMap<String, String>();
-        Map<String, Boolean> free = new HashMap<String, Boolean>();
-        Map<String, List<String>> people = new HashMap<String, List<String>>();
-
-        for (String name: first.keySet()) {
-            free.put(name, true);
-            people.put(name, first.get(name));
+public class WeddingComplex { public static Map<String, String> createBestCouple(Map<String, List<String>> proposers, Map<String, List<String>> acceptors) {
+        // Inverse preference ranking for acceptors
+        Map<String, Map<String, Integer>> acceptorRanks = new HashMap<>();
+        for (Map.Entry<String, List<String>> entry : acceptors.entrySet()) {
+            String acceptor = entry.getKey();
+            List<String> prefs = entry.getValue();
+            Map<String, Integer> ranks = new HashMap<>();
+            for (int i = 0; i < prefs.size(); i++) {
+                ranks.put(prefs.get(i), i); // Lower index = higher preference
+            }
+            acceptorRanks.put(acceptor, ranks);
         }
-        for (String name: second.keySet()) {
-            free.put(name, true);
-            people.put(name, second.get(name));
+
+        // Queue of free proposers
+        Queue<String> freeProposers = new LinkedList<>(proposers.keySet());
+
+        // Track proposals made
+        Map<String, Integer> proposerNextIndex = new HashMap<>();
+        for (String p : proposers.keySet()) {
+            proposerNextIndex.put(p, 0);
         }
-        
-        boolean matched;
-        do {
-            matched = false;
 
-            for (String firstPerson : first.keySet()) {
-                if (!free.get(firstPerson)) continue;
+        // Engagements: acceptor -> proposer
+        Map<String, String> engagements = new HashMap<>();
 
-                String preferred = getNextPref(free, people.get(firstPerson));
-                if (preferred == null) continue;
+        while (!freeProposers.isEmpty()) {
+            String proposer = freeProposers.poll();
+            List<String> prefs = proposers.get(proposer);
+            int index = proposerNextIndex.get(proposer);
 
-                // Now check if preferred person also has firstPerson as next free preference
-                String reversePref = getNextPref(free, people.get(preferred));
-
-                if (reversePref != null && reversePref.equals(firstPerson)) {
-                    // Mutual match found
-                    res.put(firstPerson, preferred);
-                    free.put(firstPerson, false);
-                    free.put(preferred, false);
-                    matched = true;
-                }
+            if (index >= prefs.size()) {
+                continue; // No one left to propose to
             }
 
-        } while (matched); // Repeat if any new matches were made
+            String acceptor = prefs.get(index);
+            proposerNextIndex.put(proposer, index + 1);
 
-        return res;
-    }
+            if (!engagements.containsKey(acceptor)) {
+                // Acceptor is free — match
+                engagements.put(acceptor, proposer);
+            } else {
+                String currentPartner = engagements.get(acceptor);
+                // Decide whether to switch to new proposer
+                int currentRank = acceptorRanks.get(acceptor).get(currentPartner);
+                int newRank = acceptorRanks.get(acceptor).get(proposer);
 
-    private static String getNextPref(Map<String, Boolean> free, List<String> pref) {
-        for (String name: pref) {
-            if (free.get(name)) return name;
+                if (newRank < currentRank) {
+                    // Acceptor prefers new proposer
+                    engagements.put(acceptor, proposer);
+                    freeProposers.add(currentPartner); // Old partner becomes free again
+                } else {
+                    // Rejected — proposer remains free
+                    freeProposers.add(proposer);
+                }
+            }
         }
-        return null;
+
+        // Flip the map to: proposer -> acceptor
+        Map<String, String> result = new HashMap<>();
+        for (Map.Entry<String, String> e : engagements.entrySet()) {
+            result.put(e.getValue(), e.getKey());
+        }
+
+        return result;
     }
 }
