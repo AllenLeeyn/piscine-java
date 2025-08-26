@@ -50,6 +50,6 @@ public class StreamCollect {
 
         return String.format("##{%s}", res); */
         String joined = s.sorted().collect(Collectors.joining(" # "));
-        return String.format("##{%s}", joined);
+        return String.format("{%s}", joined);
     }
 }
