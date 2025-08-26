@@ -1,4 +1,3 @@
-package StreamMap;
 import java.util.stream.Stream;
 import java.util.List;
 import java.util.Set;
