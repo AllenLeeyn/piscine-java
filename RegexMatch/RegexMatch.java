@@ -1,5 +1,3 @@
-package RegexMatch;
-
 import java.util.regex.Pattern;
 
 public class RegexMatch {
