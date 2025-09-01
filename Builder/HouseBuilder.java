@@ -1,27 +1,27 @@
 public class HouseBuilder implements HousingBuilder{
-    private static final Apartment apartment = new Apartment();
+    private static final House house = new House();
 
     public HousingBuilder setSize(int size) {
-        apartment.setSize(size);
+        house.setSize(size);
         return this;
     }
 
     public HousingBuilder setPrice(int price) {
-        apartment.setPrice(price);
+        house.setPrice(price);
         return this;
     }
     
     public HousingBuilder setRooms(int rooms) {
-        apartment.setRooms(rooms);
+        house.setRooms(rooms);
         return this;
     }
 
     public HousingBuilder setName(String name) {
-        apartment.setName(name);
+        house.setName(name);
         return this;
     }
 
     public Housing build() {
-        return apartment;
+        return house;
     }
 }
