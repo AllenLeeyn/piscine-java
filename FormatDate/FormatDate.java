@@ -8,7 +8,7 @@ public class FormatDate {
 
     public static String formatToFullText(LocalDateTime dateTime) {
         if (dateTime == null) return null;
-        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("d MMMM", Locale.FRENCH);
+        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("d MMM", Locale.FRENCH);
 
         int hour = dateTime.getHour();
         int minute = dateTime.getMinute();
