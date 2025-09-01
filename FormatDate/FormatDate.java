@@ -7,9 +7,7 @@ import java.util.Locale;
 public class FormatDate {
 
     public static String formatToFullText(LocalDateTime dateTime) {
-        if (dateTime == null) {
-            throw new IllegalArgumentException("Input dateTime cannot be null");
-        }
+        if (dateTime == null) return null;
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("d MMMM", Locale.FRENCH);
 
         int hour = dateTime.getHour();
@@ -27,18 +25,14 @@ public class FormatDate {
     }
 
     public static String formatSimple(LocalDate date) {
-        if (date == null) {
-            throw new IllegalArgumentException("Input dateTime cannot be null");
-        }
+        if (dateTime == null) return null;
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("MMMM dd yy", Locale.ITALIAN);
 
         return date.format(dateFormatter);
     }
 
     public static String formatIso(LocalTime time) {
-        if (time == null) {
-            throw new IllegalArgumentException("Input dateTime cannot be null");
-        }
+        if (dateTime == null) return null;
         return time.format(DateTimeFormatter.ISO_LOCAL_TIME);
     }
 
