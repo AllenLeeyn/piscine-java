@@ -30,7 +30,7 @@ public class FormatDate {
         if (date == null) {
             throw new IllegalArgumentException("Input dateTime cannot be null");
         }
-        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("MMMM dd yy", Locale.FRENCH);
+        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("MMMM dd yy", Locale.ITALIAN);
 
         return date.format(dateFormatter);
     }
